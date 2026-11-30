@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0 — 2026-12-01
+
+Removes AI generation, for the Claude directory's policy ("One tool returns an AI-generated media file") on 0.11.4.
+
+- `.mcp.json` now connects to 3DJ's CAD endpoint, `https://www.3dj.app/api/mcp/cad`, which offers every CAD, print and configurator tool but none of the generation tools (`generate_from_text`, `generate_from_image_url`, `get_generation_status`, `list_providers`, `get_model_download_url`, `list_my_models`).
+- Removed the `3dj-concept` skill. Organic and sculptural forms are modelled in B-Rep with lofts, sweeps and revolves through `3dj-make`.
+- Tool reference, README, CONTRIBUTING, the other skills and the trigger evals no longer mention text-to-3D or image-to-3D. Text-to-3D stays available in the 3DJ web app; it is not part of this plugin.
+
 ## 0.11.4 — 2026-11-27
 
 - `plugin.json`: restored `displayName: "3DJ Studio"`. It is a documented manifest field ("Name shown in UI in place of `name`", [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference#displayname)), so 0.11.2 shouldn't have removed it. Without it, Claude shows the plugin as `3dj-studio`. The fourth unrecognized field the directory reported on 0.11.0 was `privacyPolicyUrl`, which the finding itself names as a listing field to keep.

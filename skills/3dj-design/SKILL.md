@@ -51,7 +51,7 @@ Show each change before and after with `cad_compare_revisions`. Settle key propo
 ## 6 · Finish: CMF, print, handoff
 
 - **CMF**: name the material and finish (matte PLA, PETG, ASA outdoors, TPU feet or grips), colour as a decision (two-tone by part or by a filament change at a set height), layer height for visible curves, surface treatments (fuzzy skin for grip).
-- **Optional next steps** — offer once: an operator print quote with the 3dj-print skill; an organic or sculptural variant with the 3dj-concept skill; a live configurator of the chosen direction with the 3dj-configurator skill.
+- **Optional next steps** — offer once: an operator print quote with the 3dj-print skill; a live configurator of the chosen direction with the 3dj-configurator skill.
 - **Handoff**: for a B-Rep product, a dimensioned drawing from `cad_export_drawing` when someone else will make it; review notes can be pinned to the saved model with `cad_add_review_comment` when the person works with a team. Then the views and check images, the `.js` source, the exported files per part (`cad_export_model`, account), the knob table, key dimensions with evidence tags, assumptions to confirm, print settings, and the next prototype (e.g. "print only the cradle section at 30 mm tall to test the phone fit").
 
 ## Rules

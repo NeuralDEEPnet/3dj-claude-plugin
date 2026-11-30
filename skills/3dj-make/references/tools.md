@@ -1,6 +1,6 @@
 # 3DJ tools, routes and limits
 
-Verified against the live 3DJ MCP server on 6 November 2026 (version 1.5.0; 32 tools, 9 of them public; endpoint `https://www.3dj.app/api/mcp`, with sign-in on 3dj.app). The live tool list is authoritative: if it differs from this page, follow the live schemas and never invent a tool.
+Verified against the live 3DJ CAD endpoint on 1 December 2026 (26 tools, 9 of them public; endpoint `https://www.3dj.app/api/mcp/cad`, with sign-in on 3dj.app). This endpoint has no AI generation tools. The live tool list is authoritative: if it differs from this page, follow the live schemas and never invent a tool.
 
 ## How the tools appear
 
@@ -42,12 +42,6 @@ The tools that build in 3DJ's kernel without an account (`cad_validate_script`, 
 | `cad_export_drawing` | `code` or `modelId`, `parameters?`, `format?` (`pdf`, `svg`, `dxf`), `title?`, `partNumber?`, `author?`, `material?`, `toleranceNote?` | Builds the part and exports a dimensioned A4 manufacturing drawing with front/top/right orthographic views, isometric view, and ISO 7200 title block. |
 | `cad_save_feature` / `cad_list_features` | `name`, `code`, `description?`, `parameters?` | Save and list reusable `defineFeature` / `lib.mine.<name>` parametric features in the user's private account library. |
 | `cad_add_review_comment` / `cad_list_review_comments` | `modelId`, `body`, `revision?`, `partName?`, `pointMm?`, `status?` | Pin and read 3D design review comments on an owned saved model revision, part name or 3D coordinate. |
-| `list_providers` | `force?` | Health of each generation backend, supported inputs, remaining hourly/daily generation allowance. |
-| `generate_from_text` | `prompt`, `negativePrompt?` | Starts an asynchronous concept mesh (used by the 3dj-concept skill; 3DJ first creates one AI reference image from the prompt, then reconstructs the mesh). Returns `modelId`, `status: "processing"`. Uses allowance. |
-| `generate_from_image_url` | `imageUrl` (public HTTPS, ≤ 12 MB), `name?` | Image-to-3D. Same polling. |
-| `get_generation_status` | `modelId` | `processing` / `complete` / `failed`, progress, provider, `downloadUrl` when complete, or the real failure reason. |
-| `list_my_models` | `limit?`, `status?` (`complete`/`failed`/`processing`) | The user's models, newest first. |
-| `get_model_download_url` | `modelId` | Absolute `downloadUrl`, actual `format` (`glb` or `stl`), `refinementHandoff`. |
 | `get_account_status` | — | Account id, auth method, scopes, saved-model counts, `printQuoteRequestsOpen`. |
 | `request_print_quote` | `requestKey`, `modelId`, `dimensionsMm` [x,y,z], `material`, `colour`, `quantity` 1–100, `destinationCountry` (2 letters), `destinationRegion` (city or postal region only), `intendedUse`, `notes?` | Creates a review request only (`paymentRequiredNow: false`). Needs a completed saved model. Reuse `requestKey` for identical retries; new key for any change. |
 | `list_print_requests` | — | Requests and operator notes. |
@@ -68,8 +62,6 @@ The tools that build in 3DJ's kernel without an account (`cad_validate_script`, 
 | Open the workbench (OpenSCAD and B-Rep editors, STEP/STL export, gallery save) | `https://www.3dj.app/workspace` |
 | Reopen a saved model | `https://www.3dj.app/workspace?model=<modelId>` (`cad_save_model` returns it as `openUrl`) |
 | A published live configurator | `https://www.3dj.app/configurator/<modelId>` (`cad_publish_configurator` returns it as `shareUrl`) |
-| Open a generated mesh in the viewer | `https://www.3dj.app/workspace?modelUrl=<URL-encoded downloadUrl>` |
-| Start image-to-3D from a reference image (e.g. a product render) | `https://www.3dj.app/workspace?ref=<URL-encoded image URL>` |
 | Mint a per-user API key (CLI and header-based hosts) | `https://www.3dj.app/agents` |
 
 Unsaved source has no deep link: for an OpenSCAD script, or a B-Rep script the person doesn't want saved, tell them to open the workbench, pick the matching editor and paste the file.
