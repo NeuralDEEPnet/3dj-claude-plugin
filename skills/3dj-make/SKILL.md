@@ -29,7 +29,7 @@ Every build, measurement and picture comes from 3DJ's own server. Nothing is ins
 |---|---|
 | A printable part with pictures at every step (default), STEP for other CAD or CNC, true edge fillets, mating assemblies with standard hardware, gears, a hinge or another joint, or a part saved to the 3DJ gallery | 3DJ B-Rep — follow `references/brep-cad.md` |
 | OpenSCAD source specifically (they asked for it, or will edit it in OpenSCAD) | OpenSCAD — follow `references/openscad.md`; `openscad_compile_model` (account) compiles and measures it, but returns no pictures and no file |
-| Organic, sculptural, character, "make this photo 3D" | the 3dj-concept skill for a generated mesh; or sculpt in B-Rep with lofts, sweeps and revolves |
+| Organic or sculptural forms (a vase, a lamp shade, a figurine base) | 3DJ B-Rep with lofts, sweeps and revolves — `references/brep-cad.md` |
 
 ## 3 · Model it
 

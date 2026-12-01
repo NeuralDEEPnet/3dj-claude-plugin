@@ -12,7 +12,6 @@ Add 3DJ Studio from the Claude directory under **Customize → Plugins**, then c
 | `/3dj-design` "A desk headphone stand that feels premium — show me some directions first." | Brief → design DNA → three structurally different directions rendered the same way, measured, and shown with a stand-in of the headphones → critique → development → printable handoff |
 | `/3dj-print` "Will this STL fit my Prusa MINI, and how should I orient it?" | Watertight, wall, overhang and bed checks, the best orientation, slicer starting points, and — on request — a 3DJ operator print quote review |
 | `/3dj-configurator` "Make a configurator for this phone stand so customers can set the phone width and tilt." | Turns the parametric model into a live three.js configurator: shown right in the conversation, shared as a 3dj.app link, or handed over as a page to embed. The sliders rebuild the real CAD solid |
-| `/3dj-concept` "Turn this render into a 3D model I can print: https://…/lamp.png" | Starts a 3DJ image-to-3D (or text-to-3D) generation, follows it to the finished mesh and hands over the file with a workbench link |
 
 Skills also start on their own when a request matches.
 
@@ -20,18 +19,17 @@ Skills also start on their own when a request matches.
 
 | Component | Purpose |
 |---|---|
-| `3dj` MCP server | The 3DJ service (`https://www.3dj.app/api/mcp`, 32 tools): OpenSCAD and B-Rep CAD starters, script validation with rendered views, assembly interference and joint checks, revision comparisons, live configurators, STL/STEP/GLB export, A4 drawings (PDF/SVG/DXF), gallery saves with revision history, STEP/STL/GLB import as reference geometry, a private feature library and review comments, print quote requests, text- and image-to-3D generation |
+| `3dj` MCP server | The 3DJ CAD service (`https://www.3dj.app/api/mcp/cad`, 25 tools): OpenSCAD and B-Rep CAD starters, script validation with rendered views, assembly interference and joint checks, revision comparisons, live configurators, STL/STEP/GLB export, A4 drawings (PDF/SVG/DXF), gallery saves with revision history, STEP/STL/GLB import as reference geometry, a private feature library and review comments, and print quote requests |
 | `3dj-make` skill | Functional printable parts; holds the shared references (3DJ tools, B-Rep CAD, OpenSCAD rules, print gates, form cookbook) |
 | `3dj-design` skill | The studio flow with compared directions |
 | `3dj-print` skill | Print-readiness, orientation and operator quote reviews |
 | `3dj-configurator` skill | Live three.js product configurators from a parametric model: inline, share link or embeddable page |
-| `3dj-concept` skill | Organic and sculptural concept meshes from a text prompt or an image (3DJ account) |
 | `3dj-critic` agent | Independent review of rendered models against the brief and design DNA |
 
 ## Free versus account
 
 - **Free, no account**: 3DJ's public tools — OpenSCAD and B-Rep starters, building and measuring B-Rep scripts with rendered views, print-check highlights, assembly checks and revision comparisons (throttled per conversation), and the evidence schema.
-- **With a 3DJ account** (OAuth sign-in): hosted OpenSCAD compile (20 per hour, 100 per day), real STL, STEP and GLB exports of B-Rep parts (30 per hour), saving parts to your gallery, text- and image-to-3D generation (hourly and daily allowance), your downloads, and print quote requests.
+- **With a 3DJ account** (OAuth sign-in): hosted OpenSCAD compile (20 per hour, 100 per day), real STL, STEP and GLB exports of B-Rep parts (30 per hour), saving parts to your gallery, your downloads, and print quote requests.
 
 Sign in when a skill asks: in Claude Code run `/mcp`, choose **3dj**, then **Authenticate**; in the Claude app use Settings → Connectors → 3dj. Never paste keys into chat.
 
@@ -42,7 +40,8 @@ Every check follows the 3DJ Design Evidence Pack v1 gates: watertight, 0.8 mm no
 ## What this plugin runs, sends and fetches
 
 - **Runs locally**: nothing. The plugin is skills, an agent and the 3DJ MCP server address; it ships no scripts or programs.
-- **Sends to 3DJ, only when a 3DJ tool is called**: the OpenSCAD or CAD script source and parameters of each model the skills build, measure, render, export or save (every build and picture runs on 3DJ's servers), the model ids you ask about, the STEP, STL or GLB files (or their public URLs) you ask it to import, which 3DJ keeps privately until you delete them, review comments and saved features you ask it to store, the prompts or public image URLs you ask it to turn into 3D, and, for a quote request, the model, dimensions, material, colour, quantity, intended use and destination country and region (never a street address or payment details). For text-to-3D, 3DJ first creates one AI reference image from your prompt and reconstructs the mesh from it; generated models go to your 3DJ gallery. Exported files are stored by 3DJ and their download links work for anyone who has them; saved parts go to your gallery; a configurator you ask it to publish can be opened by anyone with its link. A configurator page loads three.js, replicad and the 3DJ runtime from jsDelivr or www.3dj.app in the viewer's browser. 3DJ's handling of that data is described in its [privacy policy](https://www.3dj.app/privacy).
+- **Sends to 3DJ, only when a 3DJ tool is called**: the OpenSCAD or CAD script source and parameters of each model the skills build, measure, render, export or save (every build and picture runs on 3DJ's servers), the model ids you ask about, the STEP, STL or GLB files (or their public URLs) you ask it to import, which 3DJ keeps privately until you delete them, review comments and saved features you ask it to store, and, for a quote request, the model, dimensions, material, colour, quantity, intended use and destination country and region (never a street address or payment details). Exported files are stored by 3DJ and their download links work for anyone who has them; saved parts go to your gallery; a configurator you ask it to publish can be opened by anyone with its link. A configurator page loads three.js, replicad and the 3DJ runtime from jsDelivr or www.3dj.app in the viewer's browser. 3DJ's handling of that data is described in its [privacy policy](https://www.3dj.app/privacy).
+- **No AI media generation.** The plugin connects to 3DJ's CAD endpoint, which has no text-to-3D or image-to-3D tools; every model is built from a parametric script by 3DJ's CAD kernel.
 - **No telemetry**, no credentials read from your machine, and no other network destinations.
 
 ## Privacy

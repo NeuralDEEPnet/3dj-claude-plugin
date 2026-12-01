@@ -10,7 +10,7 @@ This repository is the plugin: the repository root is the plugin folder that the
 | `.claude-plugin/marketplace.json` | Lets people install straight from this repository |
 | `.mcp.json` | The 3DJ MCP server. Must point at the same URL as 3DJ's connector listing |
 | `skills/3dj-make/` | Functional parts, plus the shared references |
-| `skills/3dj-design/`, `skills/3dj-print/`, `skills/3dj-concept/` | Studio flow, print-readiness and generated concept meshes; they use the references in `3dj-make` |
+| `skills/3dj-design/`, `skills/3dj-print/`, `skills/3dj-configurator/` | Studio flow, print-readiness and live configurators; they use the references in `3dj-make` |
 | `agents/3dj-critic.md` | Independent review agent |
 | `evals/` | Graded cases and trigger queries for `claude plugin eval` |
 
@@ -32,7 +32,7 @@ Every pattern in `skills/3dj-make/references/form-cookbook.md` must compile wate
 - **Files** stay Markdown, text, JSON, YAML, or PNG/JPEG/GIF/WebP/ICO images, UTF-8 with no control characters, each under 256 KiB (images excepted), 512 files at most. No `.DS_Store`, symlinks, submodules or LFS.
 - **Skills describe; they don't steer.** Skills must not tell Claude to call connectors the person didn't ask for, and must not tell it to follow instructions fetched at runtime. Server-provided language notes are reference data.
 - **One service, two routes.** Skills name only this plugin's `3dj` server and the Claude app's 3dj connector. No other connector, gateway or proxy tool, and no pointers to install other plugins or marketplaces: the directory reads those as steering, and the README promises no other network destinations.
-- **Generation stays disclosed.** The `3dj-concept` skill tells people before the first generation that text-to-3D creates an AI reference image on 3DJ's servers, and the README's disclosure section says the same. Keep both whenever generation changes.
+- **No AI media generation.** The directory refuses a plugin whose tools or skills return AI-generated media (images, video, audio or generated 3D models) as a file or link. Keep `.mcp.json` on 3DJ's CAD endpoint (`/api/mcp/cad`, which omits the generation tools) and don't add skills that generate media.
 - **Honest claims.** 3DJ results are geometry screens, never manufacturing, structural or safety certification.
 
 ## The 3DJ server
