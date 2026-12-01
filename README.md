@@ -19,7 +19,7 @@ Skills also start on their own when a request matches.
 
 | Component | Purpose |
 |---|---|
-| `3dj` MCP server | The 3DJ CAD service (`https://www.3dj.app/api/mcp/cad`, 26 tools): OpenSCAD and B-Rep CAD starters, script validation with rendered views, assembly interference and joint checks, revision comparisons, live configurators, STL/STEP/GLB export, A4 drawings (PDF/SVG/DXF), gallery saves with revision history, STEP/STL/GLB import as reference geometry, a private feature library and review comments, and print quote requests |
+| `3dj` MCP server | The 3DJ CAD service (`https://www.3dj.app/api/mcp/cad`, 25 tools): OpenSCAD and B-Rep CAD starters, script validation with rendered views, assembly interference and joint checks, revision comparisons, live configurators, STL/STEP/GLB export, A4 drawings (PDF/SVG/DXF), gallery saves with revision history, STEP/STL/GLB import as reference geometry, a private feature library and review comments, and print quote requests |
 | `3dj-make` skill | Functional printable parts; holds the shared references (3DJ tools, B-Rep CAD, OpenSCAD rules, print gates, form cookbook) |
 | `3dj-design` skill | The studio flow with compared directions |
 | `3dj-print` skill | Print-readiness, orientation and operator quote reviews |

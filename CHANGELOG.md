@@ -4,7 +4,7 @@
 
 Removes AI generation, for the Claude directory's policy ("One tool returns an AI-generated media file") on 0.11.4.
 
-- `.mcp.json` now connects to 3DJ's CAD endpoint, `https://www.3dj.app/api/mcp/cad`, which offers every CAD, print and configurator tool but none of the generation tools (`generate_from_text`, `generate_from_image_url`, `get_generation_status`, `list_providers`, `get_model_download_url`, `list_my_models`).
+- `.mcp.json` now connects to 3DJ's CAD endpoint, `https://www.3dj.app/api/mcp/cad`, which offers every CAD, print and configurator tool but none of the generation tools (`generate_from_text`, `generate_from_image_url`, `get_generation_status`, `list_providers`, `get_model_download_url`, `list_my_models`), and not `compose_design_brief`, whose render brief is a handoff to an AI image tool.
 - Removed the `3dj-concept` skill. Organic and sculptural forms are modelled in B-Rep with lofts, sweeps and revolves through `3dj-make`.
 - Tool reference, README, CONTRIBUTING, the other skills and the trigger evals no longer mention text-to-3D or image-to-3D. Text-to-3D stays available in the 3DJ web app; it is not part of this plugin.
 

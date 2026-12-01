@@ -1,6 +1,6 @@
 # 3DJ tools, routes and limits
 
-Verified against the live 3DJ CAD endpoint on 1 December 2026 (26 tools, 9 of them public; endpoint `https://www.3dj.app/api/mcp/cad`, with sign-in on 3dj.app). This endpoint has no AI generation tools. The live tool list is authoritative: if it differs from this page, follow the live schemas and never invent a tool.
+Verified against the live 3DJ CAD endpoint on 1 December 2026 (25 tools, 8 of them public; endpoint `https://www.3dj.app/api/mcp/cad`, with sign-in on 3dj.app). This endpoint has no AI generation tools. The live tool list is authoritative: if it differs from this page, follow the live schemas and never invent a tool.
 
 ## How the tools appear
 
@@ -24,10 +24,9 @@ Tool calls may be deferred: load them through the session's tool search before t
 | `cad_check_assembly` | `code` or `modelId`, `parameters?`, `jointParams?`, `sweepSteps?` (3–15) | Checks pairwise B-Rep interference volumes, minimum surface clearances, and sweeps each `placeAt` joint across its declared `Param` range to catch collisions. |
 | `cad_compare_revisions` | `before` & `after` (`{ code, parameters? }` or `{ modelId, revision? }`) | Builds two revisions, reports parameter/size/volume/mass/part/check deltas, and returns a visual diff overlay PNG as an MCP `image` content block. |
 | `cad_get_evidence_schema` | — | The Design Evidence Pack v1 gates: watertight, 0.8 mm nozzle-safe wall, 1.2 mm recommended wall, 45° overhang, 220 × 220 × 250 mm bed, material densities (PLA, PETG, ABS, PA12, aluminium 6061, steel), evidence labels. |
-| `compose_design_brief` | `code` or `modelId`, `parameters?`, `productName?`, `intendedUse?`, `material?`, `finish?`, `colour?`, `style?`, `scene?`, `negatives?`, `camera?` | Builds and measures a B-Rep script, renders a real viewport reference PNG, and returns import steps for Blender, FreeCAD, Fusion 360, Onshape and slicers, plus a SketchMonkey render brief (`sketchmonkey.arguments` with `referenceImageUrl`). |
 | `cad_get_configurator` | `code` or `modelId`, `parameters?` | Builds the script and returns what a live three.js configurator needs: the `Param.*` schema (type, default, min, max, step, unit, choices), parts with colours and materials, connectors and `placeAt` joints, BOM, measured geometry and pinned CDN import URLs (`cdnImports`). Read-only. In Claude hosts that support interactive tool results it also shows the live configurator inline (`ui://3dj/configurator`); `cad_get_starters`, `cad_validate_script`, `cad_save_model` and `cad_publish_configurator` link the same view. |
 
-The tools that build in 3DJ's kernel without an account (`cad_validate_script`, `cad_render_views`, `cad_check_assembly`, `cad_compare_revisions`, `compose_design_brief`, `cad_get_configurator`) are throttled per conversation: 20 builds a minute and 120 an hour, answered with `rate_limited` and `retryAfterSeconds`. Wait the given time and don't loop. Signed in, they use the account's own allowance of 90 builds an hour and 500 a day, so suggest signing in for long iteration sessions.
+The tools that build in 3DJ's kernel without an account (`cad_validate_script`, `cad_render_views`, `cad_check_assembly`, `cad_compare_revisions`, `cad_get_configurator`) are throttled per conversation: 20 builds a minute and 120 an hour, answered with `rate_limited` and `retryAfterSeconds`. Wait the given time and don't loop. Signed in, they use the account's own allowance of 90 builds an hour and 500 a day, so suggest signing in for long iteration sessions.
 
 ## Account tools — OAuth sign-in (or a per-user API key in hosts that use headers)
 
