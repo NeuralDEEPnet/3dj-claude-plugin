@@ -22,29 +22,17 @@ Validate with `cad_validate_script` at the defaults (with `preview: true` to see
 
 ## 2 · Show it live
 
-Pick by where the person is. Say which one you used.
+Pick A or B by where the person is. Say which one you used.
 
 **A. In the conversation (3dj connector or this plugin's server).** Call `cad_get_configurator { code, parameters? }` (or `cad_validate_script { code, parameters?, preview: true }`). Where Claude supports interactive tool results, the live configurator appears under the call (3DJ's `ui://3dj/configurator` view), and the person can drag the sliders, toggle glass reference walls, animate joints, or download STL/STEP/GLB right there. Always set `preview: true` on `cad_validate_script` or call `cad_render_views` when you also want a static rendered PNG in the chat stream for hosts or mobile clients that do not expand MCP App iframes. The result carries the Param schema, parts, joints, BOM and measurements. Summarise those in a line, and do not paste the code back.
 
 **B. A share link.** When the person wants others to use it, ask first, then call `cad_publish_configurator { code, name, parameters?, summary?, ui? }` (needs a 3DJ account). Give them `shareUrl` (`https://www.3dj.app/configurator/<id>`) and `openUrl`. Say plainly that **anyone with the link can open it and see the design**. Unpublished saved models stay private. To reopen one later, call `cad_get_configurator { modelId }`.
 
-**C. A web page to embed or keep.** Write one self-contained HTML page from what `cad_get_configurator` returns, so every address and version comes from 3DJ's live answer and none is copied from this skill. The page has four parts:
-
-1. An import map whose content is `cdnImports.importMap`, copied exactly as returned.
-2. One module script whose source is the web component address for where the page will run (below).
-3. A `<threedj-configurator>` element with a `theme` (`dark` or `light`), a `bed` size such as `220,220,250`, and a height set in its style.
-4. A short module script that gives the element the B-Rep source through its `script` property (or a published id through its `model-id` attribute) and listens for its `built` event, whose `detail.measuredGeometry` carries the measurements.
-
-Pick the web component address by where the page will run:
-
-- **Claude artifact** (a published page): artifacts load scripts only from jsDelivr's `/npm/`, unpkg and cdnjs, so use `cdnImports.webComponent`. First confirm that 3DJ's runtime package `@neuraldeep/3dj-runtime` is published: look it up on npmjs.com with a web fetch. If it isn't published yet, don't build a broken artifact. Use A or B instead, and say the artifact version needs 3DJ's runtime on npm.
-- **A local file, Claude Code, or the person's own website:** `cdnImports.selfHostedWebComponent`, served by www.3dj.app, works from any origin.
-
-A built page is a file the person keeps. In the Claude app, publish it as an artifact when the runtime is on npm, and otherwise send the HTML file. In Claude Code, write it to their project and give the path.
+**To embed it on a website**, publish it as in B and point the person to the embed instructions on its 3DJ share page. Do not write HTML that loads scripts yourself.
 
 ## 3 · Hand over
 
 - What the knobs are, with their ranges, plus any knob that animates a joint.
-- Where it lives: inline, `shareUrl` (public to link holders), or the page or artifact. When there is a link, say it can be embedded as a `<threedj-configurator>` element with `model-id` set to that id, built as in C.
+- Where it lives: inline, or `shareUrl` (public to link holders). For embedding, point to the instructions on its 3DJ share page.
 - Files on request. Use `cad_export_model` with the chosen values: `stl`, `stl-fins` for breakaway supports, `step`, `glb` or `zip`. Export links are public to anyone with them. For print checks, use the 3dj-print skill.
 - Honest limits. The live checks are geometry diagnostics, not strength or safety certification, and colours on screen are not material samples.

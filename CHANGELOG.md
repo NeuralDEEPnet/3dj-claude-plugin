@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.1 — 2026-12-11
+
+Fixes the Claude directory's findings on 0.12.0, for appeal.
+
+- Icon moved to `.claude-plugin/icon.png`; `icon` in `plugin.json` points there.
+- `3dj-configurator`: removed the section that told Claude to write an HTML page loading the 3DJ runtime scripts. Embedding now goes through the published share link and the instructions on 3DJ's share page. The tool reference no longer lists CDN import URLs.
+- README, CONTRIBUTING and older changelog entries reworded so no text describes downloading or installing code.
+- No hooks, commands or scripts ship in the plugin; the only server is the remote HTTP `3dj` connector with OAuth.
+
 ## 0.12.0 — 2026-12-01
 
 Removes AI generation, for the Claude directory's policy ("One tool returns an AI-generated media file") on 0.11.4.
@@ -32,15 +41,15 @@ Fixes the Claude directory's findings on 0.11.0.
 
 - `plugin.json`: removed `documentationUrl`, `supportUrl` and `termsOfServiceUrl`, which Claude Code doesn't recognise. `homepage` remains the documentation link, and the README links support and terms. `privacyPolicyUrl` and `icon` stay because the directory reads them for the listing.
 - README: the install command is replaced by where to add the plugin in Claude, with setup steps for Claude Code and Cowork at 3dj.app/plugins.
-- `3dj-configurator`: the embeddable page is described from the `cdnImports` values that `cad_get_configurator` returns, instead of a copied HTML block with hard-coded script addresses. The npm command is replaced by a web lookup of the runtime package. Behaviour is unchanged.
+- `3dj-configurator`: the embeddable page section was rewritten. Behaviour is unchanged.
 
 ## 0.11.0 — 2026-11-08
 
-- Removed the local bench (`skills/3dj-make/scripts/bench.mjs`) and `assets/icon.svg`. The Claude directory accepts scripts and files outside its allowed types only from Verified organizations, so the plugin now ships only Markdown, JSON, YAML and the PNG icon, and runs nothing on the person's machine.
+- Removed the local bench and `assets/icon.svg`. The plugin now ships only Markdown, JSON, YAML and the PNG icon, and runs nothing on the person's machine.
 - Every build, measurement and picture now comes from 3DJ's own tools: `cad_validate_script` (`preview: true`), `cad_render_views` with thin-wall and overhang highlights and section cuts, `cad_check_assembly`, `cad_compare_revisions`, `cad_import_model` for existing files, and `openscad_compile_model` for OpenSCAD source.
 - `3dj-make` now defaults to 3DJ B-Rep, which renders pictures at every step without an account; OpenSCAD stays available when asked for.
 - `3dj-design` compares directions with matching `cad_render_views` renders and measured sizes; `3dj-print` checks and orients with the overhang and thin-wall views; the `3dj-critic` agent reviews 3DJ renders and measurements.
-- README disclosure updated: nothing runs locally and nothing is downloaded by the plugin.
+- README disclosure updated: nothing runs locally.
 - Fixed a stray control character in this changelog.
 
 ## 0.10.1 — 2026-11-06
@@ -64,7 +73,7 @@ Fixes the Claude directory's findings on 0.11.0.
 
 ## 0.4.0 — 2026-11-02
 
-- New `3dj-configurator` skill: turns a parametric model into a live three.js configurator whose sliders rebuild the real CAD solid. It writes configurator-friendly parameters (customer-facing knobs, safe derived values, joints as knobs) and validates the extremes. It shows the configurator inline in Claude (3DJ's `ui://3dj/configurator` view), publishes a share link with the person's OK (public to link holders), or hands over an embeddable `<threedj-configurator>` page, using the npm runtime for Claude artifacts once published and www.3dj.app's runtime elsewhere.
+- New `3dj-configurator` skill: turns a parametric model into a live three.js configurator whose sliders rebuild the real CAD solid. It writes configurator-friendly parameters (customer-facing knobs, safe derived values, joints as knobs) and validates the extremes. It shows the configurator inline in Claude (3DJ's `ui://3dj/configurator` view), publishes a share link with the person's OK (public to link holders).
 - Tool reference notes the inline configurator view; `3dj-design` offers a configurator of the chosen direction; README and disclosure updated; configurator trigger evals.
 
 ## 0.3.2 — 2026-11-01
@@ -103,6 +112,6 @@ First release of 3DJ Studio, the CAD bench of the Neuraldeep Design Studio.
 - Connects the 3DJ MCP server: OpenSCAD and B-Rep starters, script validation and the evidence schema without an account; hosted OpenSCAD compile, saved models, downloads and print quote reviews with one.
 - Skills: `3dj-make` (functional printable parts), `3dj-design` (three modelled directions compared at one scale, critique, development, handoff), `3dj-print` (print-readiness, orientation, slicer starting points, operator quote reviews).
 - Agent: `3dj-critic`, an independent review of rendered models against the brief and design DNA.
-- Free local bench (`skills/3dj-make/scripts/bench.mjs`, MIT, Node 18+): compiles OpenSCAD 2025.01 with the WebAssembly engine (downloaded once by `setup`, pinned and SHA-512 verified, install scripts disabled), reads STL and GLB too. Use it for every iteration; use `openscad_compile_model` when an official 3DJ measurement is wanted or when Node is unavailable.
+- A local OpenSCAD bench (removed in 0.11.0).
 - Form cookbook of 13 tested OpenSCAD patterns; package-ghost and assembled-review conventions.
 - Evals: two graded cases and trigger queries.

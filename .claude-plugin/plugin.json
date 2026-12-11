@@ -1,7 +1,7 @@
 {
   "name": "3dj-studio",
   "displayName": "3DJ Studio",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "description": "3DJ as the live CAD studio of the Neuraldeep Design Studio: make printable parts, design objects through compared concepts, build live three.js configurators, render orthographic/section views, export A4 manufacturing drawings, and get parts print-ready.",
   "author": {
     "name": "Neural Deep Network Ltd",
@@ -27,5 +27,5 @@
     "threejs"
   ],
   "privacyPolicyUrl": "https://www.3dj.app/privacy",
-  "icon": "./assets/icon.png"
+  "icon": "./.claude-plugin/icon.png"
 }
