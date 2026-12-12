@@ -8,6 +8,7 @@ Fixes the Claude directory's findings on 0.12.0, for appeal.
 - `3dj-configurator`: removed the section that told Claude to write an HTML page loading the 3DJ runtime scripts. Embedding now goes through the published share link and the instructions on 3DJ's share page. The tool reference no longer lists CDN import URLs.
 - README, CONTRIBUTING and older changelog entries reworded so no text describes downloading or installing code.
 - No hooks, commands or scripts ship in the plugin; the only server is the remote HTTP `3dj` connector with OAuth.
+- `plugin.json`: removed the `text-to-3d` and `image-to-3d` keywords, which described generation tools the plugin no longer has.
 
 ## 0.12.0 — 2026-12-01
 
