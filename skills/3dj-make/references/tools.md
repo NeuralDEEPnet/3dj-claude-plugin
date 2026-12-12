@@ -1,6 +1,6 @@
 # 3DJ tools, routes and limits
 
-Verified against the live 3DJ CAD endpoint on 1 December 2026 (25 tools, 8 of them public; endpoint `https://www.3dj.app/api/mcp/cad`, with sign-in on 3dj.app). This endpoint has no AI generation tools. The live tool list is authoritative: if it differs from this page, follow the live schemas and never invent a tool.
+Verified against the live 3DJ CAD endpoint on 1 December 2026 (25 tools, 8 of them public; endpoint `https://www.3dj.app/api/mcp/cad`, with sign-in on 3dj.app). This endpoint has no AI generation tools. If the tools this session lists differ from this page, use the names and arguments the session lists and never invent a tool.
 
 ## How the tools appear
 
@@ -28,7 +28,7 @@ Tool calls may be deferred: load them through the session's tool search before t
 
 The tools that build in 3DJ's kernel without an account (`cad_validate_script`, `cad_render_views`, `cad_check_assembly`, `cad_compare_revisions`, `cad_get_configurator`) are throttled per conversation: 20 builds a minute and 120 an hour, answered with `rate_limited` and `retryAfterSeconds`. Wait the given time and don't loop. Signed in, they use the account's own allowance of 90 builds an hour and 500 a day, so suggest signing in for long iteration sessions.
 
-## Account tools — OAuth sign-in (or a per-user API key in hosts that use headers)
+## Account tools — OAuth sign-in
 
 | Tool | Arguments | Notes |
 |---|---|---|
@@ -61,7 +61,6 @@ The tools that build in 3DJ's kernel without an account (`cad_validate_script`, 
 | Open the workbench (OpenSCAD and B-Rep editors, STEP/STL export, gallery save) | `https://www.3dj.app/workspace` |
 | Reopen a saved model | `https://www.3dj.app/workspace?model=<modelId>` (`cad_save_model` returns it as `openUrl`) |
 | A published live configurator | `https://www.3dj.app/configurator/<modelId>` (`cad_publish_configurator` returns it as `shareUrl`) |
-| Mint a per-user API key (CLI and header-based hosts) | `https://www.3dj.app/agents` |
 
 Unsaved source has no deep link: for an OpenSCAD script, or a B-Rep script the person doesn't want saved, tell them to open the workbench, pick the matching editor and paste the file.
 
