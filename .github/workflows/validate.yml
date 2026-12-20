@@ -1,0 +1,22 @@
+name: Validate plugin
+
+# Checks that the plugin and marketplace manifests parse, that every skill and
+# agent file has the frontmatter Claude needs to load it, and that every path a
+# manifest names exists. Public repository, so these minutes are free.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check manifests, skills and agents
+        run: python3 .github/scripts/check_plugin.py
