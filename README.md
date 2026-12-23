@@ -44,6 +44,14 @@ Every check follows the 3DJ Design Evidence Pack v1 gates: watertight, 0.8 mm no
 - **No AI media generation.** The plugin connects to 3DJ's CAD endpoint, which has no text-to-3D or image-to-3D tools; every model is built from a parametric script by 3DJ's CAD kernel.
 - **No telemetry**, no credentials read from your machine, and no other network destinations.
 
+## Use 3DJ CAD in Cursor and VS Code
+
+The same 3DJ CAD connector works in other MCP apps. Select a button to add it, then sign in when the app asks.
+
+[![Add to Cursor](https://img.shields.io/badge/Add_to-Cursor-000000?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=3dj&config=eyJ1cmwiOiAiaHR0cHM6Ly93d3cuM2RqLmFwcC9hcGkvbWNwL2NhZCJ9) [![Add to VS Code](https://img.shields.io/badge/Add_to-VS_Code-007ACC?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=3dj&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//www.3dj.app/api/mcp/cad%22%7D)
+
+Server address for any other MCP app: `https://www.3dj.app/api/mcp/cad`
+
 ## Privacy
 
 Data sent to the 3DJ service is covered by the [3DJ privacy policy](https://www.3dj.app/privacy) (Neural Deep Network Ltd, 3d@neuraldeep.net). 3DJ refuses credentials and sensitive personal data in tool arguments.
