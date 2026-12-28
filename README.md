@@ -19,7 +19,7 @@ Skills also start on their own when a request matches.
 
 | Component | Purpose |
 |---|---|
-| `3dj` MCP server | The 3DJ CAD service (`https://www.3dj.app/api/mcp/cad`, 27 tools): OpenSCAD and B-Rep CAD starters, script validation with rendered views, assembly interference and joint checks, load-strength estimates with suggested fixes, revision comparisons, live configurators, STL/STEP/GLB export, A4 drawings (PDF/SVG/DXF), gallery saves with revision history, STEP/STL/3MF/GLB import as reference geometry, a private feature library and review comments, and print quote requests |
+| `3dj` MCP server | The 3DJ CAD service (`https://www.3dj.app/api/mcp/cad`, 25 tools): OpenSCAD and B-Rep CAD starters, script validation with rendered views, assembly interference and joint checks, revision comparisons, live configurators, STL/STEP/GLB export, A4 drawings (PDF/SVG/DXF), gallery saves with revision history, STEP/STL/GLB import as reference geometry, a private feature library and review comments, and print quote requests |
 | `3dj-make` skill | Functional printable parts; holds the shared references (3DJ tools, B-Rep CAD, OpenSCAD rules, print gates, form cookbook) |
 | `3dj-design` skill | The studio flow with compared directions |
 | `3dj-print` skill | Print-readiness, orientation and operator quote reviews |
@@ -35,12 +35,12 @@ Sign in when a skill asks: in Claude Code run `/mcp`, choose **3dj**, then **Aut
 
 ## The checks
 
-Every check follows the 3DJ Design Evidence Pack v1 gates: watertight, 0.8 mm nozzle-safe and 1.2 mm recommended walls, 45° overhang, 220 × 220 × 250 mm bed. They are geometry screens, not manufacturing certification. The strength tools give a linear-elastic estimate with its assumptions listed, not a safety certification.
+Every check follows the 3DJ Design Evidence Pack v1 gates: watertight, 0.8 mm nozzle-safe and 1.2 mm recommended walls, 45° overhang, 220 × 220 × 250 mm bed. They are geometry screens, not manufacturing certification.
 
 ## What this plugin runs, sends and fetches
 
 - **Runs locally**: nothing. The plugin is skills, an agent and the 3DJ MCP server address; it ships no scripts or programs.
-- **Sends to 3DJ, only when a 3DJ tool is called**: the OpenSCAD or CAD script source and parameters of each model the skills build, measure, render, export or save (every build and picture runs on 3DJ's servers), the model ids you ask about, the STEP, STL or GLB files (or their public URLs) you ask it to import, which 3DJ keeps privately until you delete them, review comments and saved features you ask it to store, the loads and fixed points you give for a strength estimate, and, for a quote request, the model, dimensions, material, colour, quantity, intended use and destination country and region (never a street address or payment details). Exported files are stored by 3DJ and their download links work for anyone who has them; saved parts go to your gallery; a configurator you ask it to publish can be opened by anyone with its link. A published configurator is a page on www.3dj.app. 3DJ's handling of that data is described in its [privacy policy](https://www.3dj.app/privacy).
+- **Sends to 3DJ, only when a 3DJ tool is called**: the OpenSCAD or CAD script source and parameters of each model the skills build, measure, render, export or save (every build and picture runs on 3DJ's servers), the model ids you ask about, the STEP, STL or GLB files (or their public URLs) you ask it to import, which 3DJ keeps privately until you delete them, review comments and saved features you ask it to store, and, for a quote request, the model, dimensions, material, colour, quantity, intended use and destination country and region (never a street address or payment details). Exported files are stored by 3DJ and their download links work for anyone who has them; saved parts go to your gallery; a configurator you ask it to publish can be opened by anyone with its link. A published configurator is a page on www.3dj.app. 3DJ's handling of that data is described in its [privacy policy](https://www.3dj.app/privacy).
 - **No AI media generation.** The plugin connects to 3DJ's CAD endpoint, which has no text-to-3D or image-to-3D tools; every model is built from a parametric script by 3DJ's CAD kernel.
 - **No telemetry**, no credentials read from your machine, and no other network destinations.
 
