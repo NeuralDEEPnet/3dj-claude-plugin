@@ -19,7 +19,7 @@ Skills also start on their own when a request matches.
 
 | Component | Purpose |
 |---|---|
-| `3dj` MCP server | The 3DJ CAD service (`https://www.3dj.app/api/mcp/cad`, 25 tools): OpenSCAD and B-Rep CAD starters, script validation with rendered views, assembly interference and joint checks, revision comparisons, live configurators, STL/STEP/GLB export, A4 drawings (PDF/SVG/DXF), gallery saves with revision history, STEP/STL/GLB import as reference geometry, a private feature library and review comments, and print quote requests |
+| `3dj` MCP server | The 3DJ CAD service (`https://www.3dj.app/api/mcp/cad`, 27 tools): OpenSCAD and B-Rep CAD starters, script validation with rendered views, assembly interference and joint checks, strength estimates, revision comparisons, live configurators, STL/STEP/GLB export, A4 drawings (PDF/SVG/DXF), gallery saves with revision history, STEP/STL/GLB import as reference geometry, a private feature library and review comments, and print quote requests |
 | `3dj-make` skill | Functional printable parts; holds the shared references (3DJ tools, B-Rep CAD, OpenSCAD rules, print gates, form cookbook) |
 | `3dj-design` skill | The studio flow with compared directions |
 | `3dj-print` skill | Print-readiness, orientation and operator quote reviews |
@@ -28,7 +28,7 @@ Skills also start on their own when a request matches.
 
 ## Free versus account
 
-- **Free, no account**: 3DJ's public tools — OpenSCAD and B-Rep starters, building and measuring B-Rep scripts with rendered views, print-check highlights, assembly checks and revision comparisons (throttled per conversation), and the evidence schema.
+- **Free, no account**: 3DJ's public tools — OpenSCAD and B-Rep starters, building and measuring B-Rep scripts with rendered views, print-check highlights, assembly checks, strength estimates and revision comparisons (throttled), and the evidence schema.
 - **With a 3DJ account** (OAuth sign-in): hosted OpenSCAD compile (20 per hour, 100 per day), real STL, STEP and GLB exports of B-Rep parts (30 per hour), saving parts to your gallery, your downloads, and print quote requests.
 
 Sign in when a skill asks: in Claude Code run `/mcp`, choose **3dj**, then **Authenticate**; in the Claude app use Settings → Connectors → 3dj. Never paste keys into chat.
