@@ -11,8 +11,8 @@ Go from request to a parametric part the person can see, adjust by name and prin
 
 Every build, measurement and picture comes from 3DJ's own server. Nothing is installed or run on the person's machine.
 
-- **Free, no sign-in** (throttled per conversation): `cad_get_starters`, `cad_validate_script` (with `preview: true` for a picture), `cad_render_views`, `cad_check_assembly`, `cad_compare_revisions`, `cad_get_evidence_schema`, `openscad_get_starters`.
-- **With a 3DJ account**: `openscad_compile_model`, `cad_export_model` (real STL, STEP, GLB files), `cad_save_model`, `cad_export_drawing`, `cad_import_model` and the rest.
+- **Free, no sign-in** (throttled): `cad_get_starters`, `cad_validate_script` (with `preview: true` for a picture), `cad_render_views`, `cad_check_assembly`, `cad_check_strength`, `cad_compare_revisions`, `cad_get_evidence_schema`, `openscad_get_starters`.
+- **With a 3DJ account**: `openscad_compile_model`, `cad_export_model` (real STL, STEP, GLB files), `cad_save_model`, `cad_export_drawing`, `cad_improve_strength`, `cad_import_model` and the rest.
 - Names, routes (this plugin's server or the Claude app's 3dj connector), limits and sign-in: `references/tools.md`.
 - **No 3DJ tools reachable at all**: write the source carefully, say plainly that it has not been built or checked, and give the person the 3DJ workbench step (`https://www.3dj.app/workspace`).
 
@@ -44,8 +44,9 @@ Every build, measurement and picture comes from 3DJ's own server. Nothing is ins
 2. **Look** at the preview image properly: does it match the brief, are the proportions right, do holes go through, are parts separate, is anything floating or fused that should not be? Fix and rebuild. The person should see a good version first, not the first version.
 3. **Print check**: `cad_render_views { code, parameters, views: ["iso", "front", "right"], highlight: "thin-walls" }`, then again with `highlight: "overhangs"`. Use `style: "section"` with a `sectionPlane` to see inside walls and bores. Fix thin walls and large unsupported overhangs (45° chamfer instead of a bottom fillet, teardrop holes, a flat underside) — see `references/dfam.md`.
 4. Parts that meet or move: `cad_check_assembly`. Fix any interference before showing the assembly.
-5. To show what a change did, or to compare two values of one parameter: `cad_compare_revisions` with `before` and `after` returns the deltas and an overlay image.
-6. **OpenSCAD source**: with an account, `openscad_compile_model { code, parameters, buildVolumeMm }` for the compile, closed-mesh check and printer fit. It returns numbers only, so say that no picture exists yet and offer the workbench to see it.
+5. To show what a change did, or to compare two values of one parameter: `cad_compare_revisions` with `a` and `b` (each `{ code, parameters }`) returns the deltas and an overlay image.
+6. Parts that carry a load: `cad_check_strength` with where it is fixed and pushed; if it does not hold, `cad_improve_strength` (account). Quote the result as an estimate.
+7. **OpenSCAD source**: with an account, `openscad_compile_model { code, parameters, buildVolumeMm }` for the compile, closed-mesh check and printer fit. It returns numbers only, so say that no picture exists yet and offer the workbench to see it.
 
 These builds are throttled without sign-in (`references/tools.md`): on `rate_limited`, wait the given time and don't loop. Suggest signing in for long sessions.
 
